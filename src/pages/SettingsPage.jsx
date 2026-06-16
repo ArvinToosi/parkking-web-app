@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { fa } from '../data/mock';
 import Icon from '../components/Icon';
 import Switch from '../components/Switch';
 import Plate from '../components/Plate';
+import Modal from '../components/Modal';
 import './SettingsPage.css';
 
 function Panel({ icon, title, children }) {
@@ -41,7 +43,14 @@ function SettingToggle({ icon, label, on, onChange }) {
 
 export default function SettingsPage() {
   const navigate = useNavigate();
-  const { user, vehicles, settings, toggleSetting, toggleNotif, setDefaultVehicle, removeVehicle, showToast } = useApp();
+  const { user, vehicles, settings, toggleSetting, toggleNotif, setDefaultVehicle, removeVehicle, logout, showToast } = useApp();
+  const [logoutOpen, setLogoutOpen] = useState(false);
+
+  const doLogout = () => {
+    setLogoutOpen(false);
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   return (
     <div className="screen-pad fade-in">
@@ -147,13 +156,29 @@ export default function SettingsPage() {
         <SettingLink label="مدیریت داده‌ها و دسترسی‌ها" onClick={() => navigate('/security')} />
       </Panel>
 
-      <button className="btn btn-danger-outline mt-12" onClick={() => showToast('خروج از حساب کاربری', 'info')}>
+      <button className="btn btn-danger-outline mt-12" onClick={() => setLogoutOpen(true)}>
         <Icon name="logout" size={18} /> خروج از حساب کاربری
       </button>
       <div className="app-version">
         نسخه برنامه {fa('1.0.0')}<br />
         © {fa(2024)} Parking Management System
       </div>
+
+      <Modal open={logoutOpen} onClose={() => setLogoutOpen(false)}>
+        <div style={{ textAlign: 'center' }}>
+          <div className="em-ic" style={{ background: 'var(--danger-soft)', color: 'var(--danger)', margin: '4px auto 14px' }}>
+            <Icon name="logout" size={30} />
+          </div>
+          <h3 style={{ margin: '0 0 6px', fontSize: 18 }}>خروج از حساب کاربری</h3>
+          <p className="text-muted text-sm" style={{ marginTop: 0 }}>
+            آیا مطمئن هستید که می‌خواهید از حساب خود خارج شوید؟
+          </p>
+        </div>
+        <button className="btn btn-primary" style={{ background: 'var(--danger)', boxShadow: 'none' }} onClick={doLogout}>
+          بله، خارج شو
+        </button>
+        <button className="btn btn-ghost mt-8" onClick={() => setLogoutOpen(false)}>انصراف</button>
+      </Modal>
     </div>
   );
 }

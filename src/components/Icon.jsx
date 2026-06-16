@@ -52,6 +52,8 @@ const paths = {
   doc: <><path d="M6 3h8l4 4v14H6V3Z" /><path d="M14 3v4h4M9 13h6M9 17h6" /></>,
   qr: <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><path d="M14 14h2v2M20 14v6M14 20h6" /></>,
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></>,
+  eye: <><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></>,
+  eyeOff: <><path d="M3 3l18 18" /><path d="M10.6 6.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.7 17.7 0 0 1-3.4 4.1M6.2 7.6A17.5 17.5 0 0 0 2 12s3.5 7 10 7a10.5 10.5 0 0 0 4-.8" /><path d="M9.5 10.6A3 3 0 0 0 14.4 13.8" /></>,
   arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
   users: <><circle cx="9" cy="8" r="3.5" /><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5" /><path d="M16 5.2A3.5 3.5 0 0 1 16 12M21 20c0-3-1.6-4.6-4-4.9" /></>,
 };

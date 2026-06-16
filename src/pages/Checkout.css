@@ -1,0 +1,149 @@
+.checkout {
+  min-height: 100%;
+  background: #eef2f9;
+  padding-bottom: 24px;
+}
+.co-gateway-head {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #fff;
+  padding: 18px 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.co-gateway-head .cg-lock {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+}
+.co-gateway-head .cg-title {
+  font-weight: 800;
+  font-size: 16px;
+}
+.co-gateway-head .cg-sub {
+  font-size: 11.5px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.co-body {
+  padding: 16px;
+}
+
+.co-amount {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+  border: 1px solid var(--line);
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.co-amount .ca-label {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.co-amount .ca-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-top: 4px;
+}
+.co-amount .ca-for {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.co-card-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  margin-bottom: 10px;
+  transition: all 0.16s;
+  width: 100%;
+  text-align: right;
+}
+.co-card-pick.on {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.co-card-chip {
+  width: 42px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: 0 0 auto;
+}
+.co-card-pick .ccp-bank {
+  font-weight: 700;
+  font-size: 14px;
+}
+.co-card-pick .ccp-num {
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+.co-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--muted-3);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+}
+.co-radio.on {
+  border-color: var(--primary);
+}
+.co-radio.on::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.co-success {
+  text-align: center;
+  padding: 40px 24px;
+}
+.co-success .cs-ic {
+  width: 96px;
+  height: 96px;
+  border-radius: 30px;
+  background: var(--success-soft);
+  color: var(--success);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+.co-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.co-secure-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-top: 16px;
+}

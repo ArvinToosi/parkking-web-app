@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { fa, toman, getVehicle } from '../data/mock';
+import { fa, toman, getParking } from '../data/mock';
 import AppBar from '../components/AppBar';
 import Plate from '../components/Plate';
 import Icon from '../components/Icon';
@@ -22,7 +22,7 @@ const TABS = [
 
 export default function ReservationsPage() {
   const navigate = useNavigate();
-  const { reservations, cancelReservation, showToast } = useApp();
+  const { reservations, vehicles, cancelReservation, extendReservation, showToast } = useApp();
   const [tab, setTab] = useState('active');
   const [extendFor, setExtendFor] = useState(null);
   const [cancelFor, setCancelFor] = useState(null);
@@ -32,14 +32,19 @@ export default function ReservationsPage() {
   const historyList = reservations.filter((r) => ['done', 'cancelled'].includes(r.status));
   const list = tab === 'active' ? activeList : historyList;
 
+  // hourly rate of the reservation's parking (for the extension price)
+  const extendRate = extendFor ? (getParking(extendFor.parkingId)?.hourlyRate || 40000) : 40000;
+
   const doExtend = () => {
-    showToast(`رزرو ${fa(extendHours)} ساعت تمدید شد ✓`);
+    const extraCost = extendRate * extendHours;
+    extendReservation(extendFor.id, extendHours, extraCost);
+    showToast(`رزرو ${fa(extendHours)} ساعت تمدید شد ✓ (${toman(extraCost)} به بدهی اضافه شد)`);
     setExtendFor(null);
     setExtendHours(1);
   };
   const doCancel = () => {
     cancelReservation(cancelFor.id);
-    showToast('رزرو لغو شد و وجه بازگردانده می‌شود', 'info');
+    showToast('رزرو لغو شد و جایگاه آزاد گردید', 'info');
     setCancelFor(null);
   };
 
@@ -76,7 +81,7 @@ export default function ReservationsPage() {
         </div>
       ) : (
         list.map((r) => {
-          const v = getVehicle(r.vehicleId);
+          const v = vehicles.find((veh) => veh.id === r.vehicleId);
           const sm = STATUS_META[r.status];
           return (
             <div className="res-card pop-in" key={r.id}>
@@ -153,7 +158,7 @@ export default function ReservationsPage() {
         <div className="card card-pad" style={{ background: 'var(--surface-2)', boxShadow: 'none', marginBottom: 12 }}>
           <div className="summary-total" style={{ border: 'none', margin: 0, padding: 0 }}>
             <span className="st-label">هزینه تمدید</span>
-            <span className="st-value">{toman(40000 * extendHours)}</span>
+            <span className="st-value">{toman(extendRate * extendHours)}</span>
           </div>
         </div>
         <button className="btn btn-primary" onClick={doExtend}>تأیید تمدید</button>
@@ -168,7 +173,7 @@ export default function ReservationsPage() {
           </div>
           <h3 style={{ margin: '0 0 6px', fontSize: 18 }}>لغو رزرو</h3>
           <p className="text-muted text-sm" style={{ marginTop: 0 }}>
-            آیا از لغو رزرو {cancelFor?.parkingName} مطمئن هستید؟ مطابق قوانین، وجه قابل استرداد است.
+            آیا از لغو رزرو {cancelFor?.parkingName} مطمئن هستید؟ جایگاه آزاد می‌شود و در صورت پرداخت، وجه مسترد می‌گردد.
           </p>
         </div>
         <button className="btn btn-primary" style={{ background: 'var(--danger)', boxShadow: 'none' }} onClick={doCancel}>

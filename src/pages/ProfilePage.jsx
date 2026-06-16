@@ -1,18 +1,28 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { fa, toman } from '../data/mock';
+import { fa } from '../data/mock';
 import Icon from '../components/Icon';
+import Modal from '../components/Modal';
 import './ProfilePage.css';
 
 export default function ProfilePage() {
   const navigate = useNavigate();
-  const { user, reservations, showToast } = useApp();
+  const { user, vehicles, reservations, debt, logout, showToast } = useApp();
+  const [logoutOpen, setLogoutOpen] = useState(false);
   const activeCount = reservations.filter((r) => ['active', 'upcoming'].includes(r.status)).length;
+  const totalCount = reservations.length;
+
+  const doLogout = () => {
+    setLogoutOpen(false);
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   const stats = [
-    { icon: 'car', label: 'خودروهای ثبت‌شده', value: fa(user.stats.vehicles), to: '/vehicles' },
-    { icon: 'wallet', label: 'بدهی معوق', value: fa(user.stats.debt.toLocaleString('en-US')), unit: 'تومان', to: '/payments' },
-    { icon: 'calendar', label: 'کل رزروها', value: fa(user.stats.totalReservations), to: '/reservations' },
+    { icon: 'car', label: 'خودروهای ثبت‌شده', value: fa(vehicles.length), to: '/vehicles' },
+    { icon: 'wallet', label: 'بدهی معوق', value: fa(debt.toLocaleString('en-US')), unit: 'تومان', to: '/payments' },
+    { icon: 'calendar', label: 'کل رزروها', value: fa(totalCount), to: '/reservations' },
     { icon: 'clock', label: 'رزروهای فعال', value: fa(activeCount), to: '/reservations' },
   ];
 
@@ -99,10 +109,27 @@ export default function ProfilePage() {
       </div>
 
       {/* logout */}
-      <button className="btn btn-danger-outline mt-16" onClick={() => showToast('خروج از حساب کاربری', 'info')}>
+      <button className="btn btn-danger-outline mt-16" onClick={() => setLogoutOpen(true)}>
         <Icon name="logout" size={18} /> خروج از حساب کاربری
       </button>
       <div className="app-version">نسخه برنامه {fa('1.0.0')}</div>
+
+      {/* logout confirm */}
+      <Modal open={logoutOpen} onClose={() => setLogoutOpen(false)}>
+        <div style={{ textAlign: 'center' }}>
+          <div className="em-ic" style={{ background: 'var(--danger-soft)', color: 'var(--danger)', margin: '4px auto 14px' }}>
+            <Icon name="logout" size={30} />
+          </div>
+          <h3 style={{ margin: '0 0 6px', fontSize: 18 }}>خروج از حساب کاربری</h3>
+          <p className="text-muted text-sm" style={{ marginTop: 0 }}>
+            آیا مطمئن هستید که می‌خواهید از حساب کاربری خود خارج شوید؟
+          </p>
+        </div>
+        <button className="btn btn-primary" style={{ background: 'var(--danger)', boxShadow: 'none' }} onClick={doLogout}>
+          بله، خارج شو
+        </button>
+        <button className="btn btn-ghost mt-8" onClick={() => setLogoutOpen(false)}>انصراف</button>
+      </Modal>
     </div>
   );
 }

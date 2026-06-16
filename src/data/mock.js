@@ -62,8 +62,8 @@ export const vehicles = [
 export const parkings = [
   {
     id: 'p1',
-    name: 'پارکینگ ملت',
-    address: 'تهران، خیابان ولیعصر، نبش خیابان ملت',
+    name: 'پارکینگ کیانپارس',
+    address: 'اهواز، کیانپارس، خیابان اصلی، بین خیابان ۷ و ۸',
     distanceKm: 0.8,
     totalCapacity: 80,
     freeSpots: 23,
@@ -73,13 +73,13 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['secure', 'reservable', 'ev'],
     favorite: true,
-    pin: { x: 24, y: 36, label: '15+', tone: 'navy' },
+    pin: { x: 80, y: 30, label: '15+', tone: 'navy' }, // کیانپارس — ساحل غربی کارون
     rating: 4.6,
   },
   {
     id: 'p2',
-    name: 'پارکینگ مجتمع تجاری آقتاب',
-    address: 'تهران، خیابان مطهری، بین سهروردی و قائم مقام',
+    name: 'پارکینگ مجتمع تجاری کیان',
+    address: 'اهواز، خیابان نادری، نبش خیابان سلمان فارسی',
     distanceKm: 1.2,
     totalCapacity: 120,
     freeSpots: 42,
@@ -89,13 +89,13 @@ export const parkings = [
     type: 'عمومی / سرپوشیده',
     features: ['secure', 'reservable', 'covered', 'cctv'],
     favorite: false,
-    pin: { x: 46, y: 50, label: '23+', tone: 'navy' },
+    pin: { x: 24, y: 34, label: '23+', tone: 'navy' }, // نادری / کیان — ساحل شرقی
     rating: 4.4,
   },
   {
     id: 'p3',
-    name: 'پارکینگ مرکزی بازار',
-    address: 'تهران، خیابان ۱۵ خرداد، روبروی بازار بزرگ',
+    name: 'پارکینگ بازار عبدالحمید',
+    address: 'اهواز، خیابان امام خمینی، بازار عبدالحمید',
     distanceKm: 2.1,
     totalCapacity: 60,
     freeSpots: 3,
@@ -105,13 +105,13 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['cctv'],
     favorite: false,
-    pin: { x: 67, y: 32, label: '3', tone: 'danger' },
+    pin: { x: 46, y: 46, label: '3', tone: 'danger' }, // بازار عبدالحمید — نزدیک رود
     rating: 4.0,
   },
   {
     id: 'p4',
-    name: 'پارکینگ برج میلاد',
-    address: 'تهران، بزرگراه شیخ فضل‌الله، برج میلاد',
+    name: 'پارکینگ بلوار ساحلی',
+    address: 'اهواز، بلوار ساحلی، کنار رود کارون',
     distanceKm: 3.4,
     totalCapacity: 200,
     freeSpots: 88,
@@ -121,13 +121,13 @@ export const parkings = [
     type: 'عمومی / سرپوشیده',
     features: ['secure', 'reservable', 'covered', 'cctv', 'ev'],
     favorite: true,
-    pin: { x: 64, y: 66, label: '10+', tone: 'navy' },
+    pin: { x: 60, y: 64, label: '10+', tone: 'navy' }, // بلوار ساحلی — روی رود کارون
     rating: 4.8,
   },
   {
     id: 'p5',
-    name: 'پارکینگ پلاک طلایی',
-    address: 'تهران، میدان ونک، خیابان گاندی',
+    name: 'پارکینگ امانیه',
+    address: 'اهواز، امانیه، خیابان انقلاب',
     distanceKm: 1.9,
     totalCapacity: 50,
     freeSpots: 0,
@@ -137,7 +137,7 @@ export const parkings = [
     type: 'اختصاصی',
     features: [],
     favorite: false,
-    pin: { x: 28, y: 60, label: '', tone: 'muted' },
+    pin: { x: 30, y: 66, label: '', tone: 'muted' }, // امانیه — ساحل شرقی
     rating: 3.9,
   },
 ];
@@ -162,7 +162,7 @@ export const reservations = [
   {
     id: 'RZ-10241',
     parkingId: 'p2',
-    parkingName: 'پارکینگ مجتمع تجاری آقتاب',
+    parkingName: 'پارکینگ مجتمع تجاری کیان',
     vehicleId: 'v1',
     type: 'short', // short | recurring | long
     typeLabel: 'کوتاه‌مدت',
@@ -177,7 +177,7 @@ export const reservations = [
   {
     id: 'RZ-10219',
     parkingId: 'p1',
-    parkingName: 'پارکینگ ملت',
+    parkingName: 'پارکینگ کیانپارس',
     vehicleId: 'v2',
     type: 'recurring',
     typeLabel: 'هفتگی',
@@ -192,7 +192,7 @@ export const reservations = [
   {
     id: 'RZ-10188',
     parkingId: 'p4',
-    parkingName: 'پارکینگ برج میلاد',
+    parkingName: 'پارکینگ بلوار ساحلی',
     vehicleId: 'v1',
     type: 'long',
     typeLabel: 'ماهانه',
@@ -207,7 +207,7 @@ export const reservations = [
   {
     id: 'RZ-10142',
     parkingId: 'p3',
-    parkingName: 'پارکینگ مرکزی بازار',
+    parkingName: 'پارکینگ بازار عبدالحمید',
     vehicleId: 'v3',
     type: 'short',
     typeLabel: 'کوتاه‌مدت',
@@ -222,7 +222,7 @@ export const reservations = [
   {
     id: 'RZ-10099',
     parkingId: 'p1',
-    parkingName: 'پارکینگ ملت',
+    parkingName: 'پارکینگ کیانپارس',
     vehicleId: 'v1',
     type: 'short',
     typeLabel: 'کوتاه‌مدت',
@@ -240,19 +240,98 @@ export const reservations = [
 export const activities = [
   { id: 'a1', icon: 'car', title: 'ورود خودرو ثبت شد', sub: 'پارکینگ آقتاب • جایگاه B-۱۲', time: 'امروز ۱۰:۰۲', tone: 'primary' },
   { id: 'a2', icon: 'wallet', title: 'پرداخت موفق', sub: 'مبلغ ۱۴۰٬۰۰۰ تومان', time: 'امروز ۰۹:۵۸', tone: 'success' },
-  { id: 'a3', icon: 'calendar', title: 'رزرو جدید ثبت شد', sub: 'پارکینگ ملت • هفتگی', time: 'دیروز ۱۸:۳۰', tone: 'primary' },
-  { id: 'a4', icon: 'clockPlus', title: 'تمدید رزرو', sub: '+۱ ساعت • پارکینگ برج میلاد', time: '۲ روز پیش', tone: 'warning' },
-  { id: 'a5', icon: 'alert', title: 'هشدار اتمام زمان پارک', sub: 'پارکینگ مرکزی بازار', time: '۳ روز پیش', tone: 'danger' },
-  { id: 'a6', icon: 'star', title: 'پارکینگ به علاقه‌مندی‌ها اضافه شد', sub: 'پارکینگ برج میلاد', time: '۴ روز پیش', tone: 'primary' },
+  { id: 'a3', icon: 'calendar', title: 'رزرو جدید ثبت شد', sub: 'پارکینگ کیانپارس • هفتگی', time: 'دیروز ۱۸:۳۰', tone: 'primary' },
+  { id: 'a4', icon: 'clockPlus', title: 'تمدید رزرو', sub: '+۱ ساعت • پارکینگ بلوار ساحلی', time: '۲ روز پیش', tone: 'warning' },
+  { id: 'a5', icon: 'alert', title: 'هشدار اتمام زمان پارک', sub: 'پارکینگ بازار عبدالحمید', time: '۳ روز پیش', tone: 'danger' },
+  { id: 'a6', icon: 'star', title: 'پارکینگ به علاقه‌مندی‌ها اضافه شد', sub: 'پارکینگ بلوار ساحلی', time: '۴ روز پیش', tone: 'primary' },
 ];
 
 // -------------------- PAYMENTS / DEBTS --------------------
 export const payments = [
-  { id: 'pm1', type: 'debt', title: 'بدهی معوق پارک', sub: 'پارکینگ مرکزی بازار • ۱۸ اردیبهشت', amount: 250000, status: 'unpaid', date: '۱۸ اردیبهشت' },
+  { id: 'pm1', type: 'debt', title: 'بدهی معوق پارک', sub: 'پارکینگ بازار عبدالحمید • ۱۸ اردیبهشت', amount: 250000, status: 'unpaid', date: '۱۸ اردیبهشت' },
   { id: 'pm2', type: 'payment', title: 'پرداخت رزرو کوتاه‌مدت', sub: 'پارکینگ آقتاب', amount: 140000, status: 'paid', date: 'امروز' },
-  { id: 'pm3', type: 'payment', title: 'پرداخت رزرو ماهانه', sub: 'پارکینگ برج میلاد', amount: 1850000, status: 'paid', date: '۱ اردیبهشت' },
-  { id: 'pm4', type: 'refund', title: 'استرداد وجه (لغو رزرو)', sub: 'پارکینگ ملت', amount: 40000, status: 'refunded', date: '۱۰ اردیبهشت' },
-  { id: 'pm5', type: 'payment', title: 'پرداخت رزرو کوتاه‌مدت', sub: 'پارکینگ مرکزی بازار', amount: 70000, status: 'paid', date: '۱۸ اردیبهشت' },
+  { id: 'pm3', type: 'payment', title: 'پرداخت رزرو ماهانه', sub: 'پارکینگ بلوار ساحلی', amount: 1850000, status: 'paid', date: '۱ اردیبهشت' },
+  { id: 'pm4', type: 'refund', title: 'استرداد وجه (لغو رزرو)', sub: 'پارکینگ کیانپارس', amount: 40000, status: 'refunded', date: '۱۰ اردیبهشت' },
+  { id: 'pm5', type: 'payment', title: 'پرداخت رزرو کوتاه‌مدت', sub: 'پارکینگ بازار عبدالحمید', amount: 70000, status: 'paid', date: '۱۸ اردیبهشت' },
+];
+
+// -------------------- BANK CARDS --------------------
+export const cards = [
+  { id: 'c1', bank: 'بانک ملت', last4: '۶۰۳۷', color: '#e11d48', isDefault: true },
+  { id: 'c2', bank: 'بانک سامان', last4: '۶۲۱۹', color: '#0ea5e9', isDefault: false },
+];
+
+// -------------------- WEEKDAYS (Persian, starts Saturday) --------------------
+export const WEEKDAYS = [
+  { key: 'sat', label: 'شنبه', short: 'ش' },
+  { key: 'sun', label: 'یکشنبه', short: 'ی' },
+  { key: 'mon', label: 'دوشنبه', short: 'د' },
+  { key: 'tue', label: 'سه‌شنبه', short: 'س' },
+  { key: 'wed', label: 'چهارشنبه', short: 'چ' },
+  { key: 'thu', label: 'پنجشنبه', short: 'پ' },
+  { key: 'fri', label: 'جمعه', short: 'ج' },
+];
+
+// Daily rate derived from the hourly rate (a discounted full-day price)
+export const dailyRate = (parking) =>
+  Math.round((parking.hourlyRate * 7) / 1000) * 1000;
+
+// Parse a "HH:MM" Persian/latin time string to an hour number
+export const parseHour = (t) => {
+  const latin = String(t).replace(/[۰-۹]/g, (d) => PERSIAN_DIGITS.indexOf(d));
+  return parseInt(latin.split(':')[0], 10) || 0;
+};
+
+// =====================================================================
+// ADMIN PANEL DATA
+// =====================================================================
+
+// -------------------- USERS (admin view) --------------------
+export const adminUsers = [
+  { id: 'u1', name: 'محمد رضا احمدی', phone: '0912 123 4567', email: 'm.ahmadi@email.com', vehicles: 2, reservations: 18, debt: 250000, status: 'active', joined: '۱۴۰۳/۰۲/۱۵' },
+  { id: 'u2', name: 'سارا کریمی', phone: '0935 884 1290', email: 's.karimi@email.com', vehicles: 1, reservations: 7, debt: 0, status: 'active', joined: '۱۴۰۳/۰۴/۰۲' },
+  { id: 'u3', name: 'علی محمدی', phone: '0901 552 7733', email: 'ali.m@email.com', vehicles: 3, reservations: 42, debt: 480000, status: 'active', joined: '۱۴۰۲/۱۱/۲۰' },
+  { id: 'u4', name: 'مریم رضایی', phone: '0912 998 0011', email: 'maryam.r@email.com', vehicles: 1, reservations: 3, debt: 0, status: 'blocked', joined: '۱۴۰۳/۰۵/۱۸' },
+  { id: 'u5', name: 'حسین نوری', phone: '0938 220 5566', email: 'h.nouri@email.com', vehicles: 2, reservations: 25, debt: 120000, status: 'active', joined: '۱۴۰۳/۰۱/۰۹' },
+  { id: 'u6', name: 'زهرا اکبری', phone: '0915 443 8821', email: 'z.akbari@email.com', vehicles: 1, reservations: 11, debt: 0, status: 'active', joined: '۱۴۰۳/۰۳/۲۷' },
+  { id: 'u7', name: 'رضا قاسمی', phone: '0919 776 1234', email: 'r.ghasemi@email.com', vehicles: 4, reservations: 58, debt: 75000, status: 'active', joined: '۱۴۰۲/۰۹/۱۴' },
+];
+
+// -------------------- VIOLATIONS --------------------
+export const violations = [
+  { id: 'vi1', plate: { p1: '44', letter: 'س', p2: '321', region: '22' }, type: 'پارک در جایگاه رزروی', parkingName: 'پارکینگ کیانپارس', time: 'امروز ۱۱:۲۰', status: 'open', fine: 150000 },
+  { id: 'vi2', plate: { p1: '78', letter: 'ل', p2: '654', region: '15' }, type: 'عدم پرداخت هزینه', parkingName: 'پارکینگ بازار عبدالحمید', time: 'امروز ۱۰:۰۵', status: 'open', fine: 200000 },
+  { id: 'vi3', plate: { p1: '12', letter: 'ن', p2: '987', region: '33' }, type: 'پارک طولانی‌مدت غیرمجاز', parkingName: 'پارکینگ مجتمع تجاری کیان', time: 'دیروز ۱۸:۴۰', status: 'open', fine: 100000 },
+  { id: 'vi4', plate: { p1: '90', letter: 'ب', p2: '112', region: '11' }, type: 'اشغال دو جایگاه', parkingName: 'پارکینگ بلوار ساحلی', time: 'دیروز ۱۴:۱۰', status: 'resolved', fine: 250000 },
+  { id: 'vi5', plate: { p1: '55', letter: 'ج', p2: '443', region: '44' }, type: 'پارک غیرمجاز', parkingName: 'پارکینگ کیانپارس', time: '۲ روز پیش ۰۹:۳۰', status: 'resolved', fine: 50000 },
+];
+
+// -------------------- LIVE SESSIONS (currently parked) --------------------
+export const liveSessions = [
+  { id: 's1', plate: { p1: '66', letter: 'ب', p2: '745', region: '12' }, model: 'پژو ۲۰۶', parkingName: 'پارکینگ مجتمع تجاری کیان', spot: 'B-۱۲', entryTime: '۰۹:۵۸', kind: 'رزرو', status: 'parked' },
+  { id: 's2', plate: { p1: '33', letter: 'ص', p2: '210', region: '20' }, model: 'سمند', parkingName: 'پارکینگ کیانپارس', spot: 'A-۰۳', entryTime: '۰۸:۳۰', kind: 'حضوری', status: 'parked' },
+  { id: 's3', plate: { p1: '21', letter: 'ط', p2: '876', region: '18' }, model: 'تیبا', parkingName: 'پارکینگ بلوار ساحلی', spot: 'C-۱۹', entryTime: '۱۰:۱۵', kind: 'رزرو', status: 'parked' },
+  { id: 's4', plate: { p1: '88', letter: 'م', p2: '534', region: '25' }, model: 'کوییک', parkingName: 'پارکینگ مجتمع تجاری کیان', spot: 'B-۰۷', entryTime: '۱۱:۰۲', kind: 'حضوری', status: 'parked' },
+  { id: 's5', plate: { p1: '47', letter: 'و', p2: '109', region: '30' }, model: 'هیوندای', parkingName: 'پارکینگ بازار عبدالحمید', spot: 'D-۰۲', entryTime: '۰۷:۴۵', kind: 'حضوری', status: 'parked' },
+];
+
+// -------------------- REVENUE (last 7 days, million toman) --------------------
+export const revenueSeries = [
+  { day: 'شنبه', value: 4.2 },
+  { day: 'یکشنبه', value: 5.1 },
+  { day: 'دوشنبه', value: 3.8 },
+  { day: 'سه‌شنبه', value: 6.4 },
+  { day: 'چهارشنبه', value: 5.9 },
+  { day: 'پنجشنبه', value: 7.2 },
+  { day: 'جمعه', value: 8.5 },
+];
+
+export const VIOLATION_TYPES = [
+  'پارک غیرمجاز',
+  'پارک در جایگاه رزروی',
+  'عدم پرداخت هزینه',
+  'پارک طولانی‌مدت غیرمجاز',
+  'اشغال دو جایگاه',
 ];
 
 // helper getters

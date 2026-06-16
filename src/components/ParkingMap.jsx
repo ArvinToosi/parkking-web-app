@@ -6,26 +6,48 @@ export default function ParkingMap({ parkings, selectedId, onSelect }) {
   return (
     <div className="map-wrap">
       <svg className="map-bg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-        <rect width="100" height="100" fill="#eef1f6" />
-        {/* parks / greens */}
-        <rect x="2" y="60" width="20" height="18" rx="3" fill="#dcebd8" />
-        <rect x="70" y="8" width="16" height="14" rx="3" fill="#dcebd8" />
-        {/* water */}
-        <path d="M82 58 Q98 56 100 70 L100 100 L80 100 Q78 78 82 58 Z" fill="#cfe4f2" />
+        <rect width="100" height="100" fill="#eaf0f7" />
+        {/* parks / greens (اهواز) */}
+        <rect x="2" y="4" width="17" height="13" rx="3" fill="#d8ebd6" />
+        <rect x="76" y="72" width="22" height="22" rx="3" fill="#d8ebd6" />
+        <circle cx="12" cy="86" r="8" fill="#d8ebd6" />
+
+        {/* Karun river — winding band through the city */}
+        <path d="M44 -6 C 36 16, 58 32, 46 52 C 36 70, 58 86, 48 106"
+          stroke="#a6d0ea" strokeWidth="25" fill="none" strokeLinecap="round" />
+        <path d="M44 -6 C 36 16, 58 32, 46 52 C 36 70, 58 86, 48 106"
+          stroke="#c4e1f5" strokeWidth="15" fill="none" strokeLinecap="round" />
+
         {/* roads */}
-        <g stroke="#ffffff" strokeWidth="5" strokeLinecap="round" fill="none" opacity="0.95">
-          <path d="M-5 28 L105 22" />
-          <path d="M-5 78 L105 70" />
-          <path d="M18 -5 L24 105" />
-          <path d="M58 -5 L66 105" />
-          <path d="M88 -5 L92 105" />
+        <g stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" fill="none" opacity="0.95">
+          <path d="M-5 24 L105 19" />
+          <path d="M-5 74 L105 69" />
+          <path d="M12 -5 L18 105" />
+          <path d="M84 -5 L90 105" />
         </g>
-        <g stroke="#f2f4f8" strokeWidth="2.5" strokeLinecap="round" fill="none">
-          <path d="M-5 48 L105 44" />
-          <path d="M40 -5 L44 105" />
-          <path d="M-5 92 L105 88" />
+        <g stroke="#f1f4f8" strokeWidth="2.4" strokeLinecap="round" fill="none">
+          <path d="M-5 50 L105 46" />
+          <path d="M70 -5 L76 105" />
+        </g>
+
+        {/* bridges over the Karun (پل‌های کارون) */}
+        <g stroke="#ffffff" strokeWidth="6" strokeLinecap="round">
+          <path d="M33 29 L59 32" />
+          <path d="M35 79 L61 81" />
+        </g>
+        <g stroke="#b9cbe0" strokeWidth="1.2" strokeLinecap="round">
+          <path d="M33 29 L59 32" />
+          <path d="M35 79 L61 81" />
         </g>
       </svg>
+
+      {/* city label */}
+      <div className="map-city">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="10" r="2.6" />
+        </svg>
+        اهواز • رود کارون
+      </div>
 
       <div className="map-pins">
         {parkings.map((p) => {
