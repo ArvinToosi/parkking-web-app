@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Navigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import Icon from '../components/Icon';
 import Logo from '../components/Logo';
@@ -13,12 +13,10 @@ const ADMIN_PASSWORD = 'Admin@1404';
 
 export default function AdminLoginPage() {
   const navigate = useNavigate();
-  const { auth, login, showToast } = useApp();
+  const { login, showToast } = useApp();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
-
-  if (auth.isAuthenticated && auth.role === 'admin') return <Navigate to="/admin" replace />;
 
   const submit = (e) => {
     e.preventDefault();

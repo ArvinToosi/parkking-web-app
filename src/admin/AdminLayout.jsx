@@ -38,7 +38,8 @@ export default function AdminLayout() {
   const badges = { violations: openViolations };
   const title = TITLES[location.pathname] || 'پنل مدیریت';
 
-  const doLogout = () => { logout(); navigate('/admin-login', { replace: true }); };
+  // logging out lands back on the admin login form at /admin
+  const doLogout = () => { logout(); navigate('/admin', { replace: true }); };
 
   return (
     <div className="admin">
@@ -98,9 +99,6 @@ export default function AdminLayout() {
             <button className="at-icon-btn" onClick={() => navigate('/admin/violations')} aria-label="اعلان‌ها">
               <Icon name="bell" size={20} />
               {openViolations > 0 && <span className="dotred" />}
-            </button>
-            <button className="at-icon-btn" onClick={() => navigate('/')} aria-label="نمای کاربر" title="مشاهده اپ کاربر">
-              <Icon name="phone" size={19} />
             </button>
           </div>
         </header>

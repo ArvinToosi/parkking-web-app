@@ -34,46 +34,45 @@ import AdminSettings from './admin/AdminSettings';
 
 const navRoutes = ['/', '/reservations', '/profile', '/settings'];
 
+// User app is only for regular users — an authenticated admin is sent to
+// the panel instead of the map/reserve screens.
 function RequireAuth() {
   const { auth } = useApp();
   const location = useLocation();
   if (!auth.isAuthenticated) return <Navigate to="/login" state={{ from: location }} replace />;
-  return <Outlet />;
-}
-
-// The admin area is only reachable via the dedicated /admin-login page —
-// regular users are bounced back to the user app without seeing the panel.
-function RequireAdmin() {
-  const { auth } = useApp();
-  if (!auth.isAuthenticated) return <Navigate to="/admin-login" replace />;
-  if (auth.role !== 'admin') return <Navigate to="/" replace />;
+  if (auth.role === 'admin') return <Navigate to="/admin" replace />;
   return <Outlet />;
 }
 
 export default function App() {
   const location = useLocation();
   const { auth } = useApp();
+  const isAdmin = auth.isAuthenticated && auth.role === 'admin';
 
-  // ===== Admin area: full-width desktop layout (no mobile frame) =====
+  // ===== Admin area (/admin/*): fully separate from the user app =====
+  // Without the dedicated admin credentials, every /admin URL shows only
+  // the admin login form — nothing of the panel (or the user app) leaks.
   if (location.pathname.startsWith('/admin')) {
+    if (!isAdmin) return <AdminLoginPage />;
     return (
       <Routes>
-        <Route path="/admin-login" element={<AdminLoginPage />} />
-        <Route element={<RequireAdmin />}>
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="parkings" element={<AdminParkings />} />
-            <Route path="sessions" element={<AdminSessions />} />
-            <Route path="reservations" element={<AdminReservations />} />
-            <Route path="violations" element={<AdminViolations />} />
-            <Route path="users" element={<AdminUsers />} />
-            <Route path="reports" element={<AdminReports />} />
-            <Route path="settings" element={<AdminSettings />} />
-          </Route>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="parkings" element={<AdminParkings />} />
+          <Route path="sessions" element={<AdminSessions />} />
+          <Route path="reservations" element={<AdminReservations />} />
+          <Route path="violations" element={<AdminViolations />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="reports" element={<AdminReports />} />
+          <Route path="settings" element={<AdminSettings />} />
         </Route>
+        <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
     );
   }
+
+  // An admin session belongs in the panel — keep the two worlds apart.
+  if (isAdmin) return <Navigate to="/admin" replace />;
 
   // ===== Mobile user app inside a device frame =====
   const showNav = navRoutes.includes(location.pathname) && auth.isAuthenticated;
