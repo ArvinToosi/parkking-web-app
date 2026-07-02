@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import Icon from '../components/Icon';
+import Logo from '../components/Logo';
 import './Auth.css';
 
 export default function SignupPage() {
@@ -33,7 +34,7 @@ export default function SignupPage() {
   return (
     <div className="auth fade-in">
       <div className="auth-hero" style={{ paddingTop: 14, paddingBottom: 10 }}>
-        <div className="auth-logo">P</div>
+        <div className="auth-logo"><Logo size={46} color="#fff" /></div>
         <h1 className="auth-title">ساخت حساب کاربری</h1>
         <div className="auth-sub">به پارک کینگ بپیوندید</div>
       </div>

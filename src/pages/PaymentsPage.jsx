@@ -44,7 +44,7 @@ export default function PaymentsPage() {
 
       {/* debt summary */}
       <div className="card" style={{ overflow: 'hidden' }}>
-        <div style={{ background: 'linear-gradient(135deg,#2563eb,#1d4ed8)', color: '#fff', padding: '20px 18px' }}>
+        <div style={{ background: 'var(--brand-grad)', color: '#fff', padding: '20px 18px' }}>
           <div className="row between center">
             <div>
               <div style={{ fontSize: 12.5, opacity: 0.85 }}>بدهی معوق کل</div>

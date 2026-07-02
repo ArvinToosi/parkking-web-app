@@ -2,6 +2,21 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+.map-wrap.dragging {
+  cursor: grabbing;
+}
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+.map-wrap.dragging .map-canvas {
+  transition: none;
 }
 .map-bg {
   position: absolute;
@@ -16,6 +31,7 @@
 .map-pin {
   position: absolute;
   transform: translate(50%, -100%);
+  transform-origin: 50% 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -25,7 +41,39 @@
 }
 .map-pin.active {
   z-index: 9;
-  transform: translate(50%, -100%) scale(1.12);
+}
+
+/* zoom controls */
+.map-zoom {
+  position: absolute;
+  left: 14px;
+  top: 176px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  z-index: 22;
+}
+.map-zoom button {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: var(--sh-sm);
+  color: var(--ink-2);
+  font-size: 21px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+.map-zoom button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.map-zoom .mz-reset {
+  color: var(--primary);
 }
 .map-pin .pin-head {
   width: 44px;
@@ -61,9 +109,9 @@
 .tone-danger .pin-tail { border-top-color: #ef4444; }
 .tone-danger .pin-badge { color: #ef4444; }
 
-.tone-primary .pin-head { background: #2563eb; }
-.tone-primary .pin-tail { border-top-color: #2563eb; }
-.tone-primary .pin-badge { color: #2563eb; }
+.tone-primary .pin-head { background: var(--primary); }
+.tone-primary .pin-tail { border-top-color: var(--primary); }
+.tone-primary .pin-badge { color: var(--primary); }
 
 .tone-muted .pin-head { background: #94a3b8; }
 .tone-muted .pin-tail { border-top-color: #94a3b8; }

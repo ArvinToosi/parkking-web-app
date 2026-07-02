@@ -1,5 +1,5 @@
 import { useApp } from '../context/AppContext';
-import { fa, toman, revenueSeries } from '../data/mock';
+import { fa, toman, revenueSeries, adminLedger, LEDGER_TYPE_META } from '../data/mock';
 import Icon from '../components/Icon';
 
 export default function AdminReports() {
@@ -7,12 +7,15 @@ export default function AdminReports() {
 
   const weekRevenue = revenueSeries.reduce((s, d) => s + d.value, 0) * 1_000_000;
   const avgDaily = Math.round(weekRevenue / revenueSeries.length);
-  const txCount = transactions.length;
+  const txCount = adminLedger.length + transactions.length;
   const systemDebt = adminUsers.reduce((s, u) => s + u.debt, 0);
   const maxRev = Math.max(...revenueSeries.map((d) => d.value));
 
-  // revenue share per parking (estimated from occupancy & rate)
-  const shares = parkings.map((p) => ({ name: p.name, val: (p.totalCapacity - p.freeSpots) * p.hourlyRate }));
+  // revenue share per parking (estimated from occupancy & rate) — top 6
+  const shares = parkings
+    .map((p) => ({ name: p.name, val: (p.totalCapacity - p.freeSpots) * p.hourlyRate }))
+    .sort((a, b) => b.val - a.val)
+    .slice(0, 6);
   const totalShare = shares.reduce((s, x) => s + x.val, 0) || 1;
 
   const kpis = [
@@ -73,6 +76,55 @@ export default function AdminReports() {
               </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* full financial ledger — sample payments, reservations & fines */}
+      <div className="admin-card" style={{ padding: 0, marginTop: 16 }}>
+        <div className="admin-card-head" style={{ padding: '16px 18px 0' }}>
+          <h3>صورت گردش مالی اخیر</h3>
+          <span className="ach-link">{fa(adminLedger.length)} تراکنش</span>
+        </div>
+        <div className="table-scroll" style={{ marginTop: 12 }}>
+          <table className="atable">
+            <thead>
+              <tr>
+                <th>شماره تراکنش</th>
+                <th>کاربر</th>
+                <th>نوع</th>
+                <th>شرح</th>
+                <th>پارکینگ</th>
+                <th>مبلغ</th>
+                <th>روش پرداخت</th>
+                <th>تاریخ</th>
+                <th>وضعیت</th>
+              </tr>
+            </thead>
+            <tbody>
+              {adminLedger.map((t) => {
+                const meta = LEDGER_TYPE_META[t.type];
+                return (
+                  <tr key={t.id}>
+                    <td className="ltr fw-700" style={{ fontSize: 12 }}>{t.id}</td>
+                    <td className="fw-700">{t.user}</td>
+                    <td><span className={`badge badge-${meta.tone}`}>{meta.label}</span></td>
+                    <td>{t.title}</td>
+                    <td className="text-muted">{t.parkingName}</td>
+                    <td className={`fw-700 ${t.type === 'refund' || t.type === 'debt' ? 'text-danger' : 'text-success'}`}>
+                      {toman(t.amount)}
+                    </td>
+                    <td className="text-muted">{t.method}</td>
+                    <td className="text-muted">{t.date} • {t.time}</td>
+                    <td>
+                      <span className={`badge ${t.status === 'paid' ? 'badge-success' : t.status === 'unpaid' ? 'badge-danger' : 'badge-muted'}`}>
+                        {t.status === 'paid' ? 'پرداخت‌شده' : t.status === 'unpaid' ? 'پرداخت‌نشده' : 'مسترد شده'}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </>

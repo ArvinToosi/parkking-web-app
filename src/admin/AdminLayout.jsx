@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import Icon from '../components/Icon';
+import Logo from '../components/Logo';
 import Toast from '../components/Toast';
 import './admin.css';
 
@@ -37,7 +38,7 @@ export default function AdminLayout() {
   const badges = { violations: openViolations };
   const title = TITLES[location.pathname] || 'پنل مدیریت';
 
-  const doLogout = () => { logout(); navigate('/login', { replace: true }); };
+  const doLogout = () => { logout(); navigate('/admin-login', { replace: true }); };
 
   return (
     <div className="admin">
@@ -45,7 +46,7 @@ export default function AdminLayout() {
       <div className={`sidebar-backdrop ${open ? 'show' : ''}`} onClick={() => setOpen(false)} />
       <aside className={`admin-sidebar ${open ? 'open' : ''}`}>
         <div className="as-brand">
-          <div className="asb-logo">P</div>
+          <div className="asb-logo"><Logo size={26} color="#fff" /></div>
           <div>
             <div className="asb-title">پارک کینگ</div>
             <div className="asb-sub">پنل مدیریت سیستم</div>

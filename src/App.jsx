@@ -21,6 +21,7 @@ import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 
+import AdminLoginPage from './admin/AdminLoginPage';
 import AdminLayout from './admin/AdminLayout';
 import AdminDashboard from './admin/AdminDashboard';
 import AdminParkings from './admin/AdminParkings';
@@ -40,9 +41,11 @@ function RequireAuth() {
   return <Outlet />;
 }
 
+// The admin area is only reachable via the dedicated /admin-login page —
+// regular users are bounced back to the user app without seeing the panel.
 function RequireAdmin() {
   const { auth } = useApp();
-  if (!auth.isAuthenticated) return <Navigate to="/login" replace />;
+  if (!auth.isAuthenticated) return <Navigate to="/admin-login" replace />;
   if (auth.role !== 'admin') return <Navigate to="/" replace />;
   return <Outlet />;
 }
@@ -55,6 +58,7 @@ export default function App() {
   if (location.pathname.startsWith('/admin')) {
     return (
       <Routes>
+        <Route path="/admin-login" element={<AdminLoginPage />} />
         <Route element={<RequireAdmin />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />

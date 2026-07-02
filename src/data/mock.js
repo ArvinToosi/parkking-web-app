@@ -140,6 +140,134 @@ export const parkings = [
     pin: { x: 30, y: 66, label: '', tone: 'muted' }, // امانیه — ساحل شرقی
     rating: 3.9,
   },
+  {
+    id: 'p6',
+    name: 'پارکینگ زیتون کارمندی',
+    address: 'اهواز، زیتون کارمندی، خیابان زیتون، نبش زمزم',
+    distanceKm: 4.2,
+    totalCapacity: 90,
+    freeSpots: 31,
+    status: 'free',
+    hourlyRate: 38000,
+    workingHours: '۲۴ ساعته',
+    type: 'عمومی / روباز',
+    features: ['secure', 'reservable', 'cctv'],
+    favorite: false,
+    pin: { x: 68, y: 16, label: '31', tone: 'navy' }, // زیتون کارمندی — شمال غربی
+    rating: 4.3,
+  },
+  {
+    id: 'p7',
+    name: 'پارکینگ بلوار گلستان',
+    address: 'اهواز، گلستان، بلوار گلستان، جنب پارک دانشجو',
+    distanceKm: 5.6,
+    totalCapacity: 150,
+    freeSpots: 64,
+    status: 'free',
+    hourlyRate: 36000,
+    workingHours: '۲۴ ساعته',
+    type: 'عمومی / سرپوشیده',
+    features: ['secure', 'reservable', 'covered', 'cctv', 'ev'],
+    favorite: false,
+    pin: { x: 88, y: 56, label: '20+', tone: 'navy' }, // گلستان — غرب کارون
+    rating: 4.5,
+  },
+  {
+    id: 'p8',
+    name: 'پارکینگ پادادشهر',
+    address: 'اهواز، پادادشهر، خیابان ۱۰ اصلی',
+    distanceKm: 6.1,
+    totalCapacity: 70,
+    freeSpots: 12,
+    status: 'medium',
+    hourlyRate: 32000,
+    workingHours: '۶ صبح تا ۱۲ شب',
+    type: 'عمومی / روباز',
+    features: ['reservable', 'cctv'],
+    favorite: false,
+    pin: { x: 14, y: 80, label: '12', tone: 'primary' }, // پادادشهر — جنوب شرقی
+    rating: 4.1,
+  },
+  {
+    id: 'p9',
+    name: 'پارکینگ کوی ملت',
+    address: 'اهواز، کوی ملت، خیابان اقبال، فاز ۲',
+    distanceKm: 4.8,
+    totalCapacity: 110,
+    freeSpots: 47,
+    status: 'free',
+    hourlyRate: 34000,
+    workingHours: '۲۴ ساعته',
+    type: 'عمومی / روباز',
+    features: ['secure', 'reservable'],
+    favorite: false,
+    pin: { x: 10, y: 24, label: '15+', tone: 'navy' }, // کوی ملت — شمال شرقی
+    rating: 4.2,
+  },
+  {
+    id: 'p10',
+    name: 'پارکینگ سلمان فارسی',
+    address: 'اهواز، خیابان سلمان فارسی (نادری)، روبروی پاساژ اروند',
+    distanceKm: 1.5,
+    totalCapacity: 95,
+    freeSpots: 6,
+    status: 'crowded',
+    hourlyRate: 48000,
+    workingHours: '۷ صبح تا ۱۱ شب',
+    type: 'عمومی / سرپوشیده',
+    features: ['secure', 'covered', 'cctv'],
+    favorite: false,
+    pin: { x: 36, y: 22, label: '6', tone: 'danger' }, // سلمان فارسی — مرکز شهر
+    rating: 4.4,
+  },
+  {
+    id: 'p11',
+    name: 'پارکینگ چهارشیر',
+    address: 'اهواز، میدان چهارشیر، ابتدای اتوبان آیت‌الله بهبهانی',
+    distanceKm: 7.3,
+    totalCapacity: 130,
+    freeSpots: 58,
+    status: 'free',
+    hourlyRate: 30000,
+    workingHours: '۲۴ ساعته',
+    type: 'عمومی / روباز',
+    features: ['reservable', 'cctv', 'ev'],
+    favorite: false,
+    pin: { x: 74, y: 82, label: '18+', tone: 'navy' }, // چهارشیر — جنوب غربی
+    rating: 4.0,
+  },
+  {
+    id: 'p12',
+    name: 'پارکینگ لشکرآباد',
+    address: 'اهواز، لشکرآباد، خیابان انقلاب، نبش خیابان دز',
+    distanceKm: 2.7,
+    totalCapacity: 65,
+    freeSpots: 9,
+    status: 'medium',
+    hourlyRate: 44000,
+    workingHours: '۵ عصر تا ۲ بامداد',
+    type: 'عمومی / روباز',
+    features: ['secure', 'cctv'],
+    favorite: false,
+    pin: { x: 22, y: 52, label: '9', tone: 'primary' }, // لشکرآباد — خیابان غذا
+    rating: 4.7,
+  },
+  {
+    id: 'p13',
+    name: 'پارکینگ کیان‌آباد',
+    address: 'اهواز، کیان‌آباد، بین خیابان ۱۶ و ۱۷ شرقی',
+    distanceKm: 3.1,
+    totalCapacity: 85,
+    freeSpots: 27,
+    status: 'free',
+    hourlyRate: 40000,
+    workingHours: '۲۴ ساعته',
+    type: 'عمومی / سرپوشیده',
+    features: ['secure', 'reservable', 'covered'],
+    favorite: false,
+    pin: { x: 58, y: 88, label: '27', tone: 'navy' }, // کیان‌آباد — جنوب کیانپارس
+    rating: 4.3,
+  },
 ];
 
 export const FEATURE_LABELS = {
@@ -317,14 +445,44 @@ export const liveSessions = [
 
 // -------------------- REVENUE (last 7 days, million toman) --------------------
 export const revenueSeries = [
-  { day: 'شنبه', value: 4.2 },
-  { day: 'یکشنبه', value: 5.1 },
-  { day: 'دوشنبه', value: 3.8 },
-  { day: 'سه‌شنبه', value: 6.4 },
-  { day: 'چهارشنبه', value: 5.9 },
-  { day: 'پنجشنبه', value: 7.2 },
-  { day: 'جمعه', value: 8.5 },
+  { day: 'شنبه', value: 18.4 },
+  { day: 'یکشنبه', value: 21.2 },
+  { day: 'دوشنبه', value: 16.8 },
+  { day: 'سه‌شنبه', value: 24.6 },
+  { day: 'چهارشنبه', value: 22.9 },
+  { day: 'پنجشنبه', value: 28.4 },
+  { day: 'جمعه', value: 31.5 },
 ];
+
+// -------------------- FINANCIAL LEDGER (admin, sample data) --------------------
+// Fake statement of payments / reservations / fines used to populate the
+// admin reports page and the dashboard revenue chart drill-down.
+export const adminLedger = [
+  { id: 'TX-90411', user: 'سارا کریمی', type: 'payment', title: 'پرداخت رزرو کوتاه‌مدت', parkingName: 'پارکینگ کیانپارس', amount: 120000, method: 'کارت بانکی', date: '۱۴۰۴/۰۴/۱۱', time: '۰۹:۴۲', status: 'paid' },
+  { id: 'TX-90410', user: 'علی محمدی', type: 'reservation', title: 'رزرو هفتگی + پرداخت آنلاین', parkingName: 'پارکینگ بلوار ساحلی', amount: 640000, method: 'کیف پول', date: '۱۴۰۴/۰۴/۱۱', time: '۰۹:۱۵', status: 'paid' },
+  { id: 'TX-90409', user: 'محمد رضا احمدی', type: 'payment', title: 'پرداخت رزرو کوتاه‌مدت', parkingName: 'پارکینگ مجتمع تجاری کیان', amount: 140000, method: 'کارت بانکی', date: '۱۴۰۴/۰۴/۱۱', time: '۰۸:۵۸', status: 'paid' },
+  { id: 'TX-90408', user: 'حسین نوری', type: 'fine', title: 'جریمه پارک در جایگاه رزروی', parkingName: 'پارکینگ کیانپارس', amount: 150000, method: 'درگاه آنلاین', date: '۱۴۰۴/۰۴/۱۰', time: '۱۹:۳۰', status: 'paid' },
+  { id: 'TX-90407', user: 'زهرا اکبری', type: 'reservation', title: 'رزرو ماهانه کیان‌آباد', parkingName: 'پارکینگ کیان‌آباد', amount: 2100000, method: 'کارت بانکی', date: '۱۴۰۴/۰۴/۱۰', time: '۱۶:۰۵', status: 'paid' },
+  { id: 'TX-90406', user: 'رضا قاسمی', type: 'payment', title: 'پرداخت ورودی حضوری', parkingName: 'پارکینگ سلمان فارسی', amount: 96000, method: 'پرداخت در محل', date: '۱۴۰۴/۰۴/۱۰', time: '۱۴:۲۲', status: 'paid' },
+  { id: 'TX-90405', user: 'مریم رضایی', type: 'refund', title: 'استرداد وجه لغو رزرو', parkingName: 'پارکینگ زیتون کارمندی', amount: 76000, method: 'کارت بانکی', date: '۱۴۰۴/۰۴/۰۹', time: '۱۸:۴۰', status: 'refunded' },
+  { id: 'TX-90404', user: 'سارا کریمی', type: 'reservation', title: 'رزرو کوتاه‌مدت + پرداخت آنلاین', parkingName: 'پارکینگ لشکرآباد', amount: 88000, method: 'کیف پول', date: '۱۴۰۴/۰۴/۰۹', time: '۲۰:۱۵', status: 'paid' },
+  { id: 'TX-90403', user: 'علی محمدی', type: 'debt', title: 'بدهی معوق خروج بدون پرداخت', parkingName: 'پارکینگ بازار عبدالحمید', amount: 105000, method: '—', date: '۱۴۰۴/۰۴/۰۹', time: '۱۳:۰۰', status: 'unpaid' },
+  { id: 'TX-90402', user: 'حسین نوری', type: 'payment', title: 'پرداخت رزرو کوتاه‌مدت', parkingName: 'پارکینگ بلوار گلستان', amount: 108000, method: 'کارت بانکی', date: '۱۴۰۴/۰۴/۰۸', time: '۱۱:۵۰', status: 'paid' },
+  { id: 'TX-90401', user: 'نگار شریفی', type: 'reservation', title: 'رزرو هفتگی کوی ملت', parkingName: 'پارکینگ کوی ملت', amount: 480000, method: 'درگاه آنلاین', date: '۱۴۰۴/۰۴/۰۸', time: '۱۰:۰۸', status: 'paid' },
+  { id: 'TX-90400', user: 'کامران عبدی', type: 'payment', title: 'پرداخت ورودی حضوری', parkingName: 'پارکینگ چهارشیر', amount: 60000, method: 'پرداخت در محل', date: '۱۴۰۴/۰۴/۰۸', time: '۰۹:۳۰', status: 'paid' },
+  { id: 'TX-90399', user: 'زهرا اکبری', type: 'fine', title: 'جریمه اشغال دو جایگاه', parkingName: 'پارکینگ بلوار ساحلی', amount: 250000, method: 'کارت بانکی', date: '۱۴۰۴/۰۴/۰۷', time: '۱۷:۴۵', status: 'paid' },
+  { id: 'TX-90398', user: 'محمد رضا احمدی', type: 'reservation', title: 'رزرو ماهانه بلوار ساحلی', parkingName: 'پارکینگ بلوار ساحلی', amount: 1850000, method: 'کارت بانکی', date: '۱۴۰۴/۰۴/۰۷', time: '۰۸:۲۰', status: 'paid' },
+  { id: 'TX-90397', user: 'رضا قاسمی', type: 'debt', title: 'بدهی تمدید رزرو', parkingName: 'پارکینگ کیانپارس', amount: 75000, method: '—', date: '۱۴۰۴/۰۴/۰۶', time: '۲۱:۱۰', status: 'unpaid' },
+  { id: 'TX-90396', user: 'نگار شریفی', type: 'payment', title: 'پرداخت رزرو کوتاه‌مدت', parkingName: 'پارکینگ امانیه', amount: 84000, method: 'کیف پول', date: '۱۴۰۴/۰۴/۰۶', time: '۱۲:۳۵', status: 'paid' },
+];
+
+export const LEDGER_TYPE_META = {
+  payment: { label: 'پرداخت', tone: 'success' },
+  reservation: { label: 'رزرو', tone: 'primary' },
+  fine: { label: 'جریمه', tone: 'warning' },
+  refund: { label: 'استرداد', tone: 'muted' },
+  debt: { label: 'بدهی', tone: 'danger' },
+};
 
 export const VIOLATION_TYPES = [
   'پارک غیرمجاز',

@@ -1,10 +1,13 @@
+import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { fa, toman, revenueSeries, STATUS_LABELS } from '../data/mock';
 import Icon from '../components/Icon';
 import Plate from '../components/Plate';
 
 export default function AdminDashboard() {
+  const navigate = useNavigate();
   const { parkings, reservations, transactions, violations, sessions } = useApp();
+  const goReports = () => navigate('/admin/reports');
 
   const totalCapacity = parkings.reduce((s, p) => s + p.totalCapacity, 0);
   const totalFree = parkings.reduce((s, p) => s + p.freeSpots, 0);
@@ -20,7 +23,7 @@ export default function AdminDashboard() {
     { ic: 'parking', tone: 'primary', value: fa(totalCapacity), label: 'کل ظرفیت پارکینگ', trend: '+۴٪', up: true },
     { ic: 'car', tone: 'danger', value: `${fa(occupied)} (${fa(occRate)}٪)`, label: 'جایگاه اشغال‌شده', trend: '+۱۲٪', up: true },
     { ic: 'calendar', tone: 'success', value: fa(activeRes), label: 'رزروهای فعال', trend: '+۸٪', up: true },
-    { ic: 'wallet', tone: 'warning', value: fa((todayRevenue).toLocaleString('en-US')), label: 'درآمد امروز (تومان)', trend: '+۱۸٪', up: true },
+    { ic: 'wallet', tone: 'warning', value: fa((todayRevenue).toLocaleString('en-US')), label: 'درآمد امروز (تومان)', trend: '+۱۸٪', up: true, link: true },
   ];
 
   const toneVar = { primary: 'var(--primary)', danger: 'var(--danger)', success: 'var(--success)', warning: '#d97706' };
@@ -34,7 +37,12 @@ export default function AdminDashboard() {
       {/* KPIs */}
       <div className="kpi-grid">
         {kpis.map((k) => (
-          <div className="kpi" key={k.label}>
+          <div
+            className={`kpi ${k.link ? 'clickable' : ''}`}
+            key={k.label}
+            onClick={k.link ? goReports : undefined}
+            title={k.link ? 'مشاهده گردش مالی کامل' : undefined}
+          >
             <div className="kpi-top">
               <div className="kpi-ic" style={{ background: toneBg[k.tone], color: toneVar[k.tone] }}>
                 <Icon name={k.ic} size={24} />
@@ -47,16 +55,24 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      {/* charts row */}
+      {/* charts row — clicking the revenue chart drills into the financial reports */}
       <div className="admin-grid" style={{ gridTemplateColumns: '1.6fr 1fr', marginBottom: 16 }}>
-        <div className="admin-card">
+        <div
+          className="admin-card clickable"
+          onClick={goReports}
+          role="link"
+          title="مشاهده گردش مالی کامل"
+        >
           <div className="admin-card-head">
-            <h3>درآمد هفت روز اخیر</h3>
-            <span className="badge badge-success"><Icon name="chart" size={13} /> روند صعودی</span>
+            <h3>درآمد و گردش مالی هفت روز اخیر</h3>
+            <span className="ach-link go">
+              مشاهده گردش مالی کامل
+              <Icon name="chevronLeft" size={14} />
+            </span>
           </div>
-          <div className="bars">
+          <div className="bars clickable">
             {revenueSeries.map((d) => (
-              <div className="bar-col" key={d.day}>
+              <div className="bar-col" key={d.day} title={`${d.day} — ${fa(d.value)} میلیون تومان`}>
                 <span className="bar-val">{fa(d.value)}م</span>
                 <div className="bar-fill" style={{ height: `${(d.value / maxRev) * 100}%` }} />
                 <span className="bar-label">{d.day}</span>
@@ -65,7 +81,12 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="admin-card">
+        <div
+          className="admin-card clickable"
+          onClick={goReports}
+          role="link"
+          title="مشاهده آمار کامل"
+        >
           <div className="admin-card-head"><h3>نرخ اشغال کل</h3></div>
           <div className="donut-wrap">
             <div className="donut" style={{ position: 'relative', background: `conic-gradient(var(--primary) 0% ${occRate}%, var(--line) ${occRate}% 100%)` }}>

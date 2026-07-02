@@ -10,7 +10,7 @@ import './ReservationsPage.css';
 
 const STATUS_META = {
   active: { label: 'فعال', tone: 'success', dot: '#16a34a' },
-  upcoming: { label: 'پیش‌رو', tone: 'primary', dot: '#2563eb' },
+  upcoming: { label: 'پیش‌رو', tone: 'primary', dot: '#1877f2' },
   done: { label: 'پایان‌یافته', tone: 'muted', dot: '#94a3b8' },
   cancelled: { label: 'لغو شده', tone: 'danger', dot: '#ef4444' },
 };

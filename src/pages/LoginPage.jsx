@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import Icon from '../components/Icon';
+import Logo from '../components/Logo';
 import './Auth.css';
 
 export default function LoginPage() {
@@ -10,7 +11,6 @@ export default function LoginPage() {
   const [identity, setIdentity] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
-  const [role, setRole] = useState('user');
 
   const submit = (e) => {
     e.preventDefault();
@@ -19,15 +19,15 @@ export default function LoginPage() {
       return;
     }
     const isEmail = identity.includes('@');
-    login({ email: isEmail ? identity : undefined, phone: isEmail ? undefined : identity }, role);
-    showToast(role === 'admin' ? 'ورود به پنل مدیریت ✓' : 'خوش آمدید ✓');
-    navigate(role === 'admin' ? '/admin' : '/', { replace: true });
+    login({ email: isEmail ? identity : undefined, phone: isEmail ? undefined : identity }, 'user');
+    showToast('خوش آمدید ✓');
+    navigate('/', { replace: true });
   };
 
   return (
     <div className="auth fade-in">
       <div className="auth-hero">
-        <div className="auth-logo">P</div>
+        <div className="auth-logo"><Logo size={46} color="#fff" /></div>
         <h1 className="auth-title">پارک کینگ</h1>
         <div className="auth-sub">برای ادامه وارد حساب کاربری خود شوید</div>
       </div>
@@ -36,18 +36,6 @@ export default function LoginPage() {
         <div className="auth-tabs">
           <button type="button" className="auth-tab active">ورود</button>
           <button type="button" className="auth-tab" onClick={() => navigate('/signup')}>ثبت‌نام</button>
-        </div>
-
-        <div className="field">
-          <label>نوع حساب کاربری</label>
-          <div className="auth-tabs" style={{ marginBottom: 0 }}>
-            <button type="button" className={`auth-tab ${role === 'user' ? 'active' : ''}`} onClick={() => setRole('user')}>
-              کاربر
-            </button>
-            <button type="button" className={`auth-tab ${role === 'admin' ? 'active' : ''}`} onClick={() => setRole('admin')}>
-              مدیر سیستم
-            </button>
-          </div>
         </div>
 
         <div className="field">
@@ -90,8 +78,6 @@ export default function LoginPage() {
 
         <div className="auth-demo">
           برای ورود آزمایشی هر ایمیل/موبایل و رمزی (حداقل ۴ کاراکتر) را وارد کنید.
-          <br />
-          برای دیدن پنل مدیریت، گزینه‌ی «مدیر سیستم» را انتخاب کنید.
         </div>
 
         <div className="auth-foot">
