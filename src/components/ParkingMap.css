@@ -2,78 +2,33 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  touch-action: none;
-  cursor: grab;
+  /* contain Leaflet's internal z-indexes so floating UI can sit above the map */
+  z-index: 0;
 }
-.map-wrap.dragging {
-  cursor: grabbing;
-}
-.map-canvas {
+.map-leaflet {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 50%;
-  transition: transform 0.22s ease-out;
-  will-change: transform;
+  font-family: inherit;
+  background: #eaf0f7;
 }
-.map-wrap.dragging .map-canvas {
-  transition: none;
-}
-.map-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.map-pins {
-  position: absolute;
-  inset: 0;
+
+/* ---------- markers (rendered inside Leaflet divIcons) ---------- */
+.pk-marker {
+  background: none;
+  border: none;
 }
 .map-pin {
-  position: absolute;
-  transform: translate(50%, -100%);
-  transform-origin: 50% 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 46px;
+  cursor: pointer;
   filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.25));
   transition: transform 0.18s;
-  z-index: 5;
+  transform-origin: 50% 80%;
 }
 .map-pin.active {
-  z-index: 9;
-}
-
-/* zoom controls */
-.map-zoom {
-  position: absolute;
-  left: 14px;
-  top: 176px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  z-index: 22;
-}
-.map-zoom button {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  box-shadow: var(--sh-sm);
-  color: var(--ink-2);
-  font-size: 21px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  line-height: 1;
-}
-.map-zoom button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-.map-zoom .mz-reset {
-  color: var(--primary);
+  transform: scale(1.16);
 }
 .map-pin .pin-head {
   width: 44px;
@@ -99,11 +54,12 @@
   font-size: 12px;
   font-weight: 700;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  white-space: nowrap;
 }
 
-.tone-navy .pin-head { background: #1b3a6b; }
-.tone-navy .pin-tail { border-top-color: #1b3a6b; }
-.tone-navy .pin-badge { color: #1b3a6b; }
+.tone-navy .pin-head { background: #16407c; }
+.tone-navy .pin-tail { border-top-color: #16407c; }
+.tone-navy .pin-badge { color: #16407c; }
 
 .tone-danger .pin-head { background: #ef4444; }
 .tone-danger .pin-tail { border-top-color: #ef4444; }
@@ -116,3 +72,40 @@
 .tone-muted .pin-head { background: #94a3b8; }
 .tone-muted .pin-tail { border-top-color: #94a3b8; }
 .tone-muted { filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.18)); opacity: 0.92; }
+
+/* ---------- Leaflet control restyling to match the app ---------- */
+.map-leaflet .leaflet-top.leaflet-left {
+  top: 162px;
+  left: 8px;
+}
+.map-leaflet .leaflet-control-zoom {
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.map-leaflet .leaflet-control-zoom a {
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink-2);
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: var(--sh-sm);
+  border: none;
+}
+.map-leaflet .leaflet-control-zoom a.leaflet-disabled {
+  opacity: 0.45;
+}
+/* keep the attribution visible above the bottom sheet */
+.map-leaflet .leaflet-top.leaflet-right {
+  top: 148px;
+}
+.map-leaflet .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 9px;
+  border-radius: 8px 0 0 0;
+}

@@ -73,7 +73,7 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['secure', 'reservable', 'ev'],
     favorite: true,
-    pin: { x: 80, y: 30, label: '15+', tone: 'navy' }, // کیانپارس — ساحل غربی کارون
+    pin: { lat: 31.3419, lng: 48.6683, label: '15+', tone: 'navy' }, // کیانپارس
     rating: 4.6,
   },
   {
@@ -89,7 +89,7 @@ export const parkings = [
     type: 'عمومی / سرپوشیده',
     features: ['secure', 'reservable', 'covered', 'cctv'],
     favorite: false,
-    pin: { x: 24, y: 34, label: '23+', tone: 'navy' }, // نادری / کیان — ساحل شرقی
+    pin: { lat: 31.3269, lng: 48.6853, label: '23+', tone: 'navy' }, // نادری / کیان
     rating: 4.4,
   },
   {
@@ -105,7 +105,7 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['cctv'],
     favorite: false,
-    pin: { x: 46, y: 46, label: '3', tone: 'danger' }, // بازار عبدالحمید — نزدیک رود
+    pin: { lat: 31.3203, lng: 48.6812, label: '3', tone: 'danger' }, // بازار عبدالحمید
     rating: 4.0,
   },
   {
@@ -121,7 +121,7 @@ export const parkings = [
     type: 'عمومی / سرپوشیده',
     features: ['secure', 'reservable', 'covered', 'cctv', 'ev'],
     favorite: true,
-    pin: { x: 60, y: 64, label: '10+', tone: 'navy' }, // بلوار ساحلی — روی رود کارون
+    pin: { lat: 31.3305, lng: 48.6660, label: '10+', tone: 'navy' }, // بلوار ساحلی غربی
     rating: 4.8,
   },
   {
@@ -137,7 +137,7 @@ export const parkings = [
     type: 'اختصاصی',
     features: [],
     favorite: false,
-    pin: { x: 30, y: 66, label: '', tone: 'muted' }, // امانیه — ساحل شرقی
+    pin: { lat: 31.3222, lng: 48.6666, label: '', tone: 'muted' }, // امانیه
     rating: 3.9,
   },
   {
@@ -153,7 +153,7 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['secure', 'reservable', 'cctv'],
     favorite: false,
-    pin: { x: 68, y: 16, label: '31', tone: 'navy' }, // زیتون کارمندی — شمال غربی
+    pin: { lat: 31.3585, lng: 48.7061, label: '31', tone: 'navy' }, // زیتون کارمندی
     rating: 4.3,
   },
   {
@@ -169,7 +169,7 @@ export const parkings = [
     type: 'عمومی / سرپوشیده',
     features: ['secure', 'reservable', 'covered', 'cctv', 'ev'],
     favorite: false,
-    pin: { x: 88, y: 56, label: '20+', tone: 'navy' }, // گلستان — غرب کارون
+    pin: { lat: 31.3021, lng: 48.6367, label: '20+', tone: 'navy' }, // گلستان
     rating: 4.5,
   },
   {
@@ -185,7 +185,7 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['reservable', 'cctv'],
     favorite: false,
-    pin: { x: 14, y: 80, label: '12', tone: 'primary' }, // پادادشهر — جنوب شرقی
+    pin: { lat: 31.2946, lng: 48.6544, label: '12', tone: 'primary' }, // پادادشهر
     rating: 4.1,
   },
   {
@@ -201,7 +201,7 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['secure', 'reservable'],
     favorite: false,
-    pin: { x: 10, y: 24, label: '15+', tone: 'navy' }, // کوی ملت — شمال شرقی
+    pin: { lat: 31.3568, lng: 48.7226, label: '15+', tone: 'navy' }, // کوی ملت
     rating: 4.2,
   },
   {
@@ -217,7 +217,7 @@ export const parkings = [
     type: 'عمومی / سرپوشیده',
     features: ['secure', 'covered', 'cctv'],
     favorite: false,
-    pin: { x: 36, y: 22, label: '6', tone: 'danger' }, // سلمان فارسی — مرکز شهر
+    pin: { lat: 31.3237, lng: 48.6788, label: '6', tone: 'danger' }, // سلمان فارسی
     rating: 4.4,
   },
   {
@@ -233,7 +233,7 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['reservable', 'cctv', 'ev'],
     favorite: false,
-    pin: { x: 74, y: 82, label: '18+', tone: 'navy' }, // چهارشیر — جنوب غربی
+    pin: { lat: 31.3153, lng: 48.7052, label: '18+', tone: 'navy' }, // چهارشیر
     rating: 4.0,
   },
   {
@@ -249,7 +249,7 @@ export const parkings = [
     type: 'عمومی / روباز',
     features: ['secure', 'cctv'],
     favorite: false,
-    pin: { x: 22, y: 52, label: '9', tone: 'primary' }, // لشکرآباد — خیابان غذا
+    pin: { lat: 31.3283, lng: 48.6551, label: '9', tone: 'primary' }, // لشکرآباد
     rating: 4.7,
   },
   {
@@ -265,7 +265,7 @@ export const parkings = [
     type: 'عمومی / سرپوشیده',
     features: ['secure', 'reservable', 'covered'],
     favorite: false,
-    pin: { x: 58, y: 88, label: '27', tone: 'navy' }, // کیان‌آباد — جنوب کیانپارس
+    pin: { lat: 31.3535, lng: 48.6608, label: '27', tone: 'navy' }, // کیان‌آباد
     rating: 4.3,
   },
 ];
